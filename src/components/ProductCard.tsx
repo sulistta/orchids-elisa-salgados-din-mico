@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { Plus, ShoppingCart } from "lucide-react";
+import { Plus, ShoppingCart, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Product } from "@/lib/data";
 import { useCart } from "@/hooks/use-cart";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 
 interface ProductCardProps {
   product: Product;
@@ -14,6 +15,13 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { addToCart } = useCart();
+  const [isAdded, setIsAdded] = useState(false);
+
+  const handleAddToCart = () => {
+    addToCart(product);
+    setIsAdded(true);
+    setTimeout(() => setIsAdded(false), 2000);
+  };
 
   return (
     <motion.div
@@ -49,10 +57,33 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
           <Button 
             size="icon" 
-            className="rounded-full h-10 w-10" 
-            onClick={() => addToCart(product)}
+            className={`rounded-full h-10 w-10 transition-colors ${isAdded ? 'bg-green-500 hover:bg-green-600' : ''}`} 
+            onClick={handleAddToCart}
+            disabled={isAdded}
           >
-            <Plus className="h-5 w-5" />
+            <AnimatePresence mode="wait">
+              {isAdded ? (
+                <motion.div
+                  key="check"
+                  initial={{ scale: 0, rotate: -45 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  exit={{ scale: 0, rotate: 45 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Check className="h-5 w-5" />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="plus"
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  exit={{ scale: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Plus className="h-5 w-5" />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </Button>
         </CardFooter>
       </Card>

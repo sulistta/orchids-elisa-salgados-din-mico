@@ -35,7 +35,7 @@ export function CartDrawer() {
     message += `_Enviado via site Elisa Salgados_`;
 
     const encodedMessage = encodeURIComponent(message);
-    window.open(`https://wa.me/5551999999999?text=${encodedMessage}`, "_blank");
+    window.open(`https://wa.me/5551994834120?text=${encodedMessage}`, "_blank");
   };
 
   return (
